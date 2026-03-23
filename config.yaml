@@ -1,0 +1,68 @@
+# =============================================================================
+# Log Supervisor 설정 파일
+# =============================================================================
+# 텔레그램 봇 설정, 스캔 주기, 프로젝트별 로그 감시 규칙을 정의한다.
+# 새 프로젝트 추가 시 projects 섹션에 항목만 추가하면 된다.
+# =============================================================================
+
+telegram:
+  bot_token: "YOUR_BOT_TOKEN"
+  chat_id: "YOUR_CHAT_ID"
+
+# 스캔 주기 (시간 단위)
+scan_interval_hours: 3
+
+# 중복 알림 억제 시간 (시간 단위)
+# 동일 에러 해시가 이 시간 내에 이미 전송되었으면 재전송하지 않음
+dedup_window_hours: 24
+
+projects:
+  # --- 예시: 파일 로그 기반 프로젝트 ---
+  - name: api-server
+    source: file                              # file | journalctl | docker
+    path: /var/log/myapp/api.log
+    success_patterns:
+      - "job completed"
+      - "sync finished"
+    error_patterns:
+      - "ERROR"
+      - "Traceback"
+      - "Exception"
+    fail_patterns:
+      - "job failed"
+      - "exit code 1"
+    warn_patterns:
+      - "WARNING"
+    expected_activity_minutes: 180            # 이 시간 내 로그가 없으면 경고
+    no_log_status: warning                    # 로그 없을 때 상태: warning | error | ok
+
+  # --- 예시: systemd 서비스 로그 기반 프로젝트 ---
+  - name: worker
+    source: journalctl
+    unit: worker.service
+    success_patterns:
+      - "completed successfully"
+    error_patterns:
+      - "ERROR"
+      - "OOMKilled"
+    fail_patterns:
+      - "exit code 1"
+    warn_patterns:
+      - "WARNING"
+    expected_activity_minutes: 60
+    no_log_status: error
+
+  # --- 예시: Docker 컨테이너 로그 기반 프로젝트 ---
+  # - name: billing-batch
+  #   source: docker
+  #   container: billing-container
+  #   success_patterns:
+  #     - "batch completed"
+  #   error_patterns:
+  #     - "ERROR"
+  #   fail_patterns:
+  #     - "batch failed"
+  #   warn_patterns:
+  #     - "WARNING"
+  #   expected_activity_minutes: 180
+  #   no_log_status: warning

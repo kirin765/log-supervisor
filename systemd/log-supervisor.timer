@@ -1,0 +1,17 @@
+# =============================================================================
+# Log Supervisor systemd 타이머 파일
+# =============================================================================
+# 3시간마다 log-supervisor.service를 실행한다.
+# Persistent=true: 부팅 중 놓친 실행을 보완한다.
+# =============================================================================
+
+[Unit]
+Description=Run Log Supervisor every 3 hours
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=3h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+venv/
+.venv/
+
+# 상태 파일 (서버별로 다름)
+state.json
+
+# 로그
+logs/*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# 환경 변수 / 시크릿
+.env

@@ -1,0 +1,25 @@
+# =============================================================================
+# Log Supervisor systemd 서비스 파일
+# =============================================================================
+# 설치 방법:
+#   sudo cp systemd/log-supervisor.service /etc/systemd/system/
+#   sudo cp systemd/log-supervisor.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now log-supervisor.timer
+#
+# 상태 확인:
+#   sudo systemctl list-timers
+#   sudo systemctl status log-supervisor.service
+#   journalctl -u log-supervisor.service --since "1 hour ago"
+# =============================================================================
+
+[Unit]
+Description=Log Supervisor - 로그 모니터링 및 텔레그램 알림
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/log-supervisor
+ExecStart=/usr/bin/python3 /opt/log-supervisor/main.py
+User=ubuntu
+StandardOutput=journal
+StandardError=journal
